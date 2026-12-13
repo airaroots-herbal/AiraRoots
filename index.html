@@ -98,6 +98,17 @@ footer{text-align:center;padding:24px;font-size:.85rem;color:#5a6a5f}
 .item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #e4eadf;gap:10px}
 .empty{color:#5a6a5f;padding:30px 0}
 #drawer input,#drawer textarea{width:100%;border:1px solid #cdd8c8;border-radius:10px;padding:10px 12px;font:inherit;margin-top:8px}
+.step{display:flex;flex-direction:column;flex:1;min-height:0}
+.step[hidden]{display:none}
+#items{min-height:80px}
+.fields{flex:1;overflow:auto;padding:0 2px 6px}
+.fields label{display:block;font-size:.85rem;margin-top:10px;color:#3b4a40}
+.fields label b{color:#a3262a}
+.fields input.bad{border-color:#a3262a;background:#fff6f6}
+#back{background:none;border:0;font:inherit;color:var(--moss);cursor:pointer;text-align:left;padding:0;margin-bottom:4px}
+.note{font-size:.85rem;color:#5a6a5f}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+#next{width:100%;margin-top:8px}
 #err{color:#a3262a;font-size:.88rem;min-height:1.3em;margin-top:6px}
 .total{display:flex;justify-content:space-between;font-weight:700;margin:10px 0 4px}
 #send{width:100%;margin-top:8px;text-align:center}
@@ -244,13 +255,18 @@ section{padding:64px 0}
 <button id="cartBtn" aria-label="Open basket">Basket (<span id="count">0</span>)</button>
 <div id="veil"></div>
 <aside id="drawer" aria-label="Basket">
-  <header><h3>Your basket</h3><button id="close" aria-label="Close basket">×</button></header>
-  <div id="items"></div>
-  <div>
-    <input id="name" placeholder="Your name">
-    <textarea id="addr" rows="2" placeholder="Delivery address"></textarea>
+  <header><h3 id="dtitle">Your basket</h3><button id="close" aria-label="Close basket">×</button></header>
+  <div id="step1" class="step">
+    <div id="items"></div>
+    <div class="total"><span>Total</span><span class="tot">₹0</span></div>
+    <button class="btn" id="next">Continue to delivery details</button>
+  </div>
+  <div id="step2" class="step" hidden>
+    <button id="back" type="button">← Back to basket</button>
+    <p class="note">All fields are required.</p>
+    <div class="fields" id="fields"></div>
     <p id="err" role="alert"></p>
-    <div class="total"><span>Total</span><span id="total">₹0</span></div>
+    <div class="total"><span>Total</span><span class="tot">₹0</span></div>
     <a class="btn" id="send" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
   </div>
 </aside>
@@ -285,6 +301,24 @@ $("#grid").innerHTML=PRODUCTS.map(p=>`
 <div class="b"><h3>${p.name}</h3><small>${p.size}. ${p.desc}</small>
 <div class="row"><span class="price">${money(p.price)}</span><div class="act" data-act="${p.id}"></div></div></div></article>`).join("");
 
+const FIELDS=[["name","Name","name"],["house","House no","address-line1"],["colony","Colony","address-line2"],["mandal","Mandal",""],["dist","District","address-level2"],["state","State","address-level1"],["pin","PIN code","postal-code"],["mobile","Mobile","tel"]];
+$("#fields").innerHTML=FIELDS.map(f=>`<label for="f_${f[0]}">${f[1]} <b>*</b></label><input id="f_${f[0]}" autocomplete="${f[2]||"off"}" ${f[0]=="pin"?'inputmode="numeric" maxlength="6"':f[0]=="mobile"?'inputmode="tel" maxlength="10"':""}>`).join("");
+const val=k=>$("#f_"+k).value.trim();
+function checkFields(){
+  let first=null,msg="";
+  FIELDS.forEach(f=>{
+    const el=$("#f_"+f[0]),v=el.value.trim();
+    let bad=!v,why=f[1]+" is required.";
+    if(v&&f[0]=="pin"&&!/^\d{6}$/.test(v)){bad=true;why="PIN code must be 6 digits."}
+    if(v&&f[0]=="mobile"&&!/^[6-9]\d{9}$/.test(v)){bad=true;why="Mobile must be a 10 digit number."}
+    el.classList.toggle("bad",bad);
+    if(bad&&!first){first=el;msg=why}
+  });
+  $("#err").textContent=msg;
+  if(first)first.focus();
+  return !first;
+}
+function go(n){$("#step1").hidden=n!=1;$("#step2").hidden=n!=2;$("#dtitle").textContent=n==1?"Your basket":"Delivery details"}
 function render(){
   const ids=Object.keys(cart).filter(i=>cart[i]>0);
   let total=0,count=0;
@@ -293,19 +327,17 @@ function render(){
     return `<div class="item"><div><strong>${p.name}</strong><br><small>${p.size} · ${money(p.price)}</small></div>
     <div class="qty"><button data-m="${i}" aria-label="Remove one">−</button><b>${cart[i]}</b><button data-p="${i}" aria-label="Add one">+</button></div></div>`}).join(""):
     `<p class="empty">Your basket is empty. Add a product to start your order.</p>`;
-  $("#count").textContent=count;$("#total").textContent=money(total);
+  $("#count").textContent=count;document.querySelectorAll(".tot").forEach(e=>e.textContent=money(total));$("#next").disabled=!ids.length;
   PRODUCTS.forEach(p=>{
     const q=cart[p.id]||0,a=document.querySelector(`[data-act="${p.id}"]`);
     if(a)a.innerHTML=q>0?`<div class="qty"><button data-m="${p.id}" aria-label="Remove one">−</button><b>${q}</b><button data-p="${p.id}" aria-label="Add one">+</button></div>`:`<button class="add" data-id="${p.id}">Add</button>`;
   });
   const lines=ids.map((i,n)=>{const p=PRODUCTS.find(x=>x.id==i);return `${n+1}. ${p.name} (${p.size})\n    Quantity: ${cart[i]} x ${money(p.price)} = ${money(p.price*cart[i])}`});
-  const name=$("#name").value.trim(),addr=$("#addr").value.trim();
-  const msg=`Hello Aira Roots! 🌿\nI would like to place an order.\n\n*ORDER DETAILS*\n${lines.join("\n")}\n\n*TOTAL AMOUNT: ${money(total)}*\n\n*CUSTOMER DETAILS*\nName: ${name||"-"}\nDelivery address: ${addr||"-"}\n\nPlease confirm my order and share the payment details. Thank you!`;
+  const msg=`Hello Aira Roots! 🌿\nI would like to place an order.\n\n*ORDER DETAILS*\n${lines.join("\n")}\n\n*TOTAL AMOUNT: ${money(total)}*\n\n*CUSTOMER DETAILS*\nName: ${val("name")}\nMobile: ${val("mobile")}\n\n*DELIVERY ADDRESS*\nHouse no: ${val("house")}\nColony: ${val("colony")}\nMandal: ${val("mandal")}\nDistrict: ${val("dist")}\nState: ${val("state")}\nPIN code: ${val("pin")}\n\nPlease confirm my order and share the payment details. Thank you!`;
   $("#send").href=ids.length?`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`:"#";
   $("#send").onclick=e=>{
     if(!ids.length){e.preventDefault();$("#err").textContent="Your basket is empty. Add a product first.";return}
-    if(!name||!addr){e.preventDefault();$("#err").textContent="Please enter your name and delivery address.";(!name?$("#name"):$("#addr")).focus();return}
-    $("#err").textContent="";
+    if(!checkFields())e.preventDefault();
   };
 }
 const toggle=o=>{$("#drawer").classList.toggle("open",o);$("#veil").classList.toggle("open",o)};
@@ -316,7 +348,8 @@ document.addEventListener("click",e=>{
   if(t.dataset.m){cart[t.dataset.m]--;render()}
 });
 $("#cartBtn").onclick=()=>toggle(true);$("#close").onclick=()=>toggle(false);$("#veil").onclick=()=>toggle(false);
-$("#name").oninput=$("#addr").oninput=render;
+$("#fields").addEventListener("input",e=>{e.target.classList.remove("bad");render()});
+$("#next").onclick=()=>go(2);$("#back").onclick=()=>go(1);
 $("#chat").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Aira Roots! I have a question about your hair products.")}`;
 $("#yr").textContent=new Date().getFullYear();
 render();
