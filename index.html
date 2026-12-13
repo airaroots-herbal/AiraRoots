@@ -33,8 +33,7 @@ nav ul a:hover{color:var(--oil)}
 .btn{display:inline-block;background:var(--oil);color:#1b1305;border:0;border-radius:999px;padding:14px 28px;text-decoration:none;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;margin-left:8px}
-.shot{justify-self:center;max-width:320px;width:100%}
-.shot svg{width:100%;display:block;border-radius:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.shot{justify-self:center;max-width:320px;width:100%;aspect-ratio:400/440}
 section{padding:88px 0}
 section h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:12px;color:var(--leaf)}
 .lead{max-width:560px;color:#3b4a40;margin-bottom:40px}
@@ -103,8 +102,38 @@ footer{text-align:center;padding:24px;font-size:.85rem;color:#5a6a5f}
 .total{display:flex;justify-content:space-between;font-weight:700;margin:10px 0 4px}
 #send{width:100%;margin-top:8px;text-align:center}
 :focus-visible{outline:3px solid var(--oil);outline-offset:2px}
+.navr{display:flex;align-items:center;gap:22px}
+.soc{display:flex;gap:6px}
+.soc a{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--leaf);transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .25s,color .25s}
+.soc a svg{width:20px;height:20px}
+.soc a:hover{transform:translateY(-3px) rotate(-8deg) scale(1.12);background:var(--mist)}
+.yt:hover{color:#e02424}.ig:hover{color:#c2308f}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:760px}
+.sc{display:flex;align-items:center;gap:16px;background:#fff;border-radius:var(--r);padding:20px;text-decoration:none;box-shadow:0 1px 0 rgba(31,61,43,.08),0 10px 30px -18px rgba(31,61,43,.35)}
+.sc.in:hover{transform:translateY(-4px)}
+.sc .ic{width:62px;height:62px;border-radius:50%;background:var(--mist);display:grid;place-items:center;color:var(--leaf);flex:none;transition:background .3s,color .3s}
+.sc .ic svg{width:30px;height:30px}
+.sc:hover .ic{color:#fff;animation:wig .6s}
+.sc.yt:hover .ic{background:#e02424}.sc.ig:hover .ic{background:linear-gradient(45deg,#f5a623,#d6249f 55%,#5b51d8)}
+.sc:hover .pl{transform:scale(1.15);transform-origin:12px 12px}
+.sc .pl,.sc .lens{transition:transform .3s}
+.sc:hover .lens{transform:scale(1.2);transform-origin:12px 12px}
+.sc small{color:#5a6a5f}
+@keyframes wig{25%{transform:rotate(-14deg) scale(1.1)}75%{transform:rotate(14deg) scale(1.1)}}
+#mascot{position:fixed;left:0;top:0;z-index:30;cursor:pointer}
+#mascot .mface{width:100%;height:100%;overflow:hidden;background:#ece3c6;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);transition:transform .25s}
+#mascot:hover .mface{transform:scale(1.06)}
+#mascot svg{width:100%;height:100%;display:block}
+#bubble{position:absolute;left:0;bottom:calc(100% + 12px);width:210px;background:#fff;color:var(--leaf);padding:10px 14px;border-radius:14px;font-weight:500;font-size:.92rem;line-height:1.35;box-shadow:0 10px 26px rgba(0,0,0,.22);opacity:0;transform:translateY(8px) scale(.95);transform-origin:bottom left;pointer-events:none;transition:opacity .3s,transform .3s}
+#bubble::after{content:"";position:absolute;left:24px;top:100%;border:8px solid transparent;border-top-color:#fff}
+#mascot.talk #bubble{opacity:1;transform:none}
+#mascot:not(.mini) #bubble{bottom:auto;top:12px;left:6%;right:6%;width:auto;text-align:center}
+#mascot:not(.mini) #bubble::after{display:none}
+#mascot.mini .mface{animation:ring 2.6s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(201,138,27,.55)}70%{box-shadow:0 0 0 14px rgba(201,138,27,0)}100%{box-shadow:0 0 0 0 rgba(201,138,27,0)}}
 @media(max-width:760px){
 nav ul{gap:14px;font-size:.88rem}
+.navr{gap:10px}nav ul li:nth-child(2){display:none}.logo{font-size:1.25rem}
 .hero .wrap,.story .wrap{grid-template-columns:1fr}
 .hero .wrap{min-height:auto;padding-top:50px}
 .shot{max-width:240px}
@@ -139,7 +168,7 @@ section{padding:64px 0}
 
 <nav><div class="wrap">
   <a class="logo" href="#top">Aira Roots</a>
-  <ul><li><a href="#shop">Shop</a></li><li><a href="#story">Our story</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="navr"><ul><li><a href="#shop">Shop</a></li><li><a href="#story">Our story</a></li><li><a href="#contact">Contact</a></li></ul><div class="soc"><a class="yt" href="https://www.youtube.com/@lifewithaira1217" target="_blank" rel="noopener" aria-label="Aira on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2z"/><path class="pl" fill="#fff" d="M9.7 15.5v-7l6.1 3.5z"/></svg></a><a class="ig" href="https://www.instagram.com/airaroots.haircare/" target="_blank" rel="noopener" aria-label="Aira Roots on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle class="lens" cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -148,19 +177,7 @@ section{padding:64px 0}
     <p>Herbal hair oil made by hand in small batches with ingredients you can name.</p>
     <a class="btn" href="#shop">Shop now</a><a class="btn ghost" href="#story">Our story</a>
   </div>
-  <div class="shot"><svg viewBox="0 0 400 440" role="img" aria-label="Aira Roots herbal hair oil bottle with amla, hibiscus, seeds and curry leaves">
-<rect width="400" height="440" fill="url(#wall)"/>
-<g fill="#5c8a47" opacity=".7"><ellipse cx="350" cy="36" rx="46" ry="16" transform="rotate(35 350 36)"/><ellipse cx="385" cy="90" rx="40" ry="14" transform="rotate(80 385 90)"/><ellipse cx="318" cy="22" rx="34" ry="12" transform="rotate(10 318 22)"/><ellipse cx="372" cy="150" rx="34" ry="12" transform="rotate(60 372 150)"/></g>
-<rect y="388" width="400" height="52" fill="#dcc99b"/>
-<path d="M268 400Q325 355 392 290" stroke="#2f5a34" stroke-width="3" fill="none"/>
-<g fill="#3f7a3f"><ellipse cx="292" cy="372" rx="8" ry="17" transform="rotate(-50 292 372)"/><ellipse cx="305" cy="352" rx="8" ry="17" transform="rotate(30 305 352)"/><ellipse cx="335" cy="336" rx="8" ry="17" transform="rotate(-55 335 336)"/><ellipse cx="348" cy="314" rx="8" ry="17" transform="rotate(25 348 314)"/><ellipse cx="372" cy="300" rx="8" ry="17" transform="rotate(-60 372 300)"/></g>
-<use href="#btl"/>
-<use href="#amla" transform="translate(46 360)"/><use href="#amla" transform="translate(86 350)"/><use href="#amla" transform="translate(118 364)"/><use href="#amla" transform="translate(76 374)"/>
-<path d="M16 376H150Q146 420 83 420Q20 420 16 376Z" fill="#7a4a26"/>
-<use href="#hib" transform="translate(322 372) scale(1.1)"/>
-<path d="M200 400Q245 374 290 400Z" fill="#d9a030"/><path d="M196 400H294Q290 424 245 424Q200 424 196 400Z" fill="#8a5a30"/>
-<g fill="#16110c"><circle cx="165" cy="408" r="2.2"/><circle cx="172" cy="414" r="2.2"/><circle cx="158" cy="416" r="2.2"/><circle cx="180" cy="409" r="2.2"/></g>
-</svg></div>
+  <div class="shot" id="slot"></div>
 </div></header>
 
 <section id="shop"><div class="wrap">
@@ -213,6 +230,15 @@ section{padding:64px 0}
   <a class="btn" id="chat" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </div></section>
 
+<section class="support" id="support"><div class="wrap">
+  <h2 class="reveal">Support us</h2>
+  <p class="lead reveal">Watch how we make our oil and follow our journey. Every follow and share helps a small home business grow.</p>
+  <div class="g2">
+    <a class="sc yt reveal" href="https://www.youtube.com/@lifewithaira1217" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2z"/><path class="pl" fill="#fff" d="M9.7 15.5v-7l6.1 3.5z"/></svg></span><span><strong>Watch on YouTube</strong><br><small>@lifewithaira1217</small></span></a>
+    <a class="sc ig reveal" href="https://www.instagram.com/airaroots.haircare/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle class="lens" cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span><strong>Follow on Instagram</strong><br><small>@airaroots.haircare</small></span></a>
+  </div>
+</div></section>
+
 <footer>© <span id="yr"></span> Aira Roots. Handmade with care.</footer>
 
 <button id="cartBtn" aria-label="Open basket">Basket (<span id="count">0</span>)</button>
@@ -228,6 +254,20 @@ section{padding:64px 0}
     <a class="btn" id="send" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
   </div>
 </aside>
+
+<div id="mascot" role="button" tabindex="0" aria-label="Aira Roots bottle. Tap to say hello"><div class="mface"><svg viewBox="0 0 400 440" role="img" aria-label="Aira Roots herbal hair oil bottle with amla, hibiscus, seeds and curry leaves">
+<rect width="400" height="440" fill="url(#wall)"/>
+<g fill="#5c8a47" opacity=".7"><ellipse cx="350" cy="36" rx="46" ry="16" transform="rotate(35 350 36)"/><ellipse cx="385" cy="90" rx="40" ry="14" transform="rotate(80 385 90)"/><ellipse cx="318" cy="22" rx="34" ry="12" transform="rotate(10 318 22)"/><ellipse cx="372" cy="150" rx="34" ry="12" transform="rotate(60 372 150)"/></g>
+<rect y="388" width="400" height="52" fill="#dcc99b"/>
+<path d="M268 400Q325 355 392 290" stroke="#2f5a34" stroke-width="3" fill="none"/>
+<g fill="#3f7a3f"><ellipse cx="292" cy="372" rx="8" ry="17" transform="rotate(-50 292 372)"/><ellipse cx="305" cy="352" rx="8" ry="17" transform="rotate(30 305 352)"/><ellipse cx="335" cy="336" rx="8" ry="17" transform="rotate(-55 335 336)"/><ellipse cx="348" cy="314" rx="8" ry="17" transform="rotate(25 348 314)"/><ellipse cx="372" cy="300" rx="8" ry="17" transform="rotate(-60 372 300)"/></g>
+<use href="#btl"/>
+<use href="#amla" transform="translate(46 360)"/><use href="#amla" transform="translate(86 350)"/><use href="#amla" transform="translate(118 364)"/><use href="#amla" transform="translate(76 374)"/>
+<path d="M16 376H150Q146 420 83 420Q20 420 16 376Z" fill="#7a4a26"/>
+<use href="#hib" transform="translate(322 372) scale(1.1)"/>
+<path d="M200 400Q245 374 290 400Z" fill="#d9a030"/><path d="M196 400H294Q290 424 245 424Q200 424 196 400Z" fill="#8a5a30"/>
+<g fill="#16110c"><circle cx="165" cy="408" r="2.2"/><circle cx="172" cy="414" r="2.2"/><circle cx="158" cy="416" r="2.2"/><circle cx="180" cy="409" r="2.2"/></g>
+</svg></div><div id="bubble" role="status"></div></div>
 
 <script>
 /* ====== EDIT THESE ====== */
@@ -297,14 +337,32 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
 }),{threshold:.12});
 document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+"ms";io.observe(el)});
 
+/* bottle: large in hero, shrinks to a small icon that stays on screen */
+const M=$("#mascot"),msv=M.querySelector("svg"),slot=$("#slot"),face=M.querySelector(".mface"),bub=$("#bubble");
+const MSG=["Best hair solution. Try me once! 🌿","Handmade herbal oil your roots will love.","Tap Add and order on WhatsApp!","Rooted in nature, made with care."];
+let mi=0,bt;
+const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t);
+function mascotMove(){
+  const r=slot.getBoundingClientRect(),vh=innerHeight;
+  const t=ease(Math.min(Math.max(scrollY/420,0),1)),S=72;
+  M.style.left=lerp(r.left,16,t)+"px";M.style.top=lerp(r.top,vh-S-16,t)+"px";
+  M.style.width=lerp(r.width,S,t)+"px";M.style.height=lerp(r.height,S,t)+"px";
+  face.style.borderRadius=lerp(24,S/2,t)+"px";
+  msv.setAttribute("viewBox",`${lerp(0,95,t)} ${lerp(0,40,t)} ${lerp(400,210,t)} ${lerp(440,330,t)}`);
+  M.classList.toggle("mini",t>.6);
+}
+const say=()=>{bub.textContent=MSG[mi++%MSG.length];M.classList.add("talk");clearTimeout(bt);bt=setTimeout(()=>M.classList.remove("talk"),4200)};
+M.addEventListener("click",say);
+M.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();say()}});
+addEventListener("resize",mascotMove);addEventListener("load",mascotMove);
+
 /* scroll-linked effects, both directions */
-const bar=$("#root i"),bot=$(".shot svg"),heroTxt=$(".hero .wrap>div"),nav=$("nav"),thumbs=[...document.querySelectorAll(".thumb svg")];
+const bar=$("#root i"),heroTxt=$(".hero .wrap>div"),nav=$("nav"),thumbs=[...document.querySelectorAll(".thumb svg")];
 let lastY=0,tick=false;
 function onScroll(){
   const h=document.documentElement,y=h.scrollTop,vh=innerHeight;
   bar.style.height=(y/(h.scrollHeight-h.clientHeight)*100)+"%";
   if(y<900){
-    bot.style.transform=`translateY(${y*.08}px) rotate(${Math.sin(y/140)*4}deg) scale(${1+y*.00008})`;
     const t=Math.min(y/600,1);heroTxt.style.opacity=1-t*.85;heroTxt.style.transform=`translateY(${-y*.12}px)`;
   }
   thumbs.forEach(t=>{
@@ -313,7 +371,7 @@ function onScroll(){
   });
   nav.classList.toggle("shadow",y>20);
   nav.classList.toggle("hide",y>lastY&&y>240&&!$("#drawer").classList.contains("open"));
-  lastY=y;tick=false;
+  mascotMove();lastY=y;tick=false;
 }
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 onScroll();
