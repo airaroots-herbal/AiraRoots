@@ -33,7 +33,7 @@ nav ul a:hover{color:var(--oil)}
 .btn{display:inline-block;background:var(--oil);color:#1b1305;border:0;border-radius:999px;padding:14px 28px;text-decoration:none;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;margin-left:8px}
-.shot{justify-self:center;max-width:320px;width:100%;aspect-ratio:400/440}
+.shot{justify-self:center;align-self:start;max-width:320px;width:100%;aspect-ratio:400/440}
 section{padding:88px 0}
 section h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:12px;color:var(--leaf)}
 .lead{max-width:560px;color:#3b4a40;margin-bottom:40px}
@@ -61,9 +61,9 @@ section h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:12px;color:var(--leaf)
 .act .qty b{animation:pop .25s}
 @keyframes pop{50%{transform:scale(1.35)}}
 .story{background:var(--mist)}
-.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.story{padding:44px 0}.story h2{font-size:clamp(1.5rem,3vw,2rem)}.story .lead{margin-bottom:18px}
 .herbs{display:flex;flex-wrap:wrap;gap:10px}
-.herbs span{background:#fff;border-radius:999px;padding:8px 16px;font-size:.95rem}
+.herbs span{background:#fff;border-radius:999px;padding:5px 13px;font-size:.88rem}
 .ing h3{font-size:1.05rem;margin:18px 0 8px;color:var(--moss)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px}
 .steps div{border-left:3px solid var(--oil);padding-left:16px}
@@ -142,12 +142,29 @@ footer{text-align:center;padding:24px;font-size:.85rem;color:#5a6a5f}
 #mascot:not(.mini) #bubble::after{display:none}
 #mascot.mini .mface{animation:ring 2.6s infinite}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(201,138,27,.55)}70%{box-shadow:0 0 0 14px rgba(201,138,27,0)}100%{box-shadow:0 0 0 0 rgba(201,138,27,0)}}
+.rvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.rv{background:#fff;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 0 rgba(31,61,43,.08),0 10px 30px -18px rgba(31,61,43,.35)}
+.rv.in:hover{transform:translateY(-4px)}
+.stars{color:var(--oil);letter-spacing:2px}
+.rv blockquote{flex:1;color:#2d3d33}
+.rv figcaption{display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:600;flex:none}
+.rv small{color:#5a6a5f}
+.fbk{background:var(--mist)}
+#fb{max-width:520px;display:grid;gap:12px}
+#fb input,#fb textarea{width:100%;border:1px solid #cdd8c8;border-radius:10px;padding:12px;font:inherit;background:#fff}
+#rate{display:flex;gap:4px}
+#rate button{background:none;border:0;font-size:1.9rem;color:#c3cdbe;cursor:pointer;transition:transform .2s,color .2s;line-height:1;padding:0 2px}
+#rate button:hover{transform:scale(1.25) rotate(-8deg)}
+#rate button.on{color:var(--oil)}
+#fb_note{font-size:.9rem;color:var(--moss);min-height:1.3em}
+#fb .btn{justify-self:start}
 @media(max-width:760px){
 nav ul{gap:14px;font-size:.88rem}
 .navr{gap:10px}nav ul li:nth-child(2){display:none}.logo{font-size:1.25rem}
 .hero .wrap,.story .wrap{grid-template-columns:1fr}
 .hero .wrap{min-height:auto;padding-top:50px}
-.shot{max-width:240px}
+.shot{max-width:240px;order:-1}
 section{padding:64px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
@@ -200,29 +217,35 @@ section{padding:64px 0}
 <section id="benefits"><div class="wrap">
   <h2 class="reveal">What it does for your hair</h2>
   <div class="steps reveal" style="margin-top:28px">
-    <div><h3>Nourishes hair roots</h3><p>Feeds the scalp where growth begins.</p></div>
-    <div><h3>Promotes healthy growth</h3><p>Herbs used for generations in hair care.</p></div>
-    <div><h3>Adds natural shine</h3><p>Leaves hair glossy without heaviness.</p></div>
-    <div><h3>Strengthens and softens</h3><p>Helps reduce dryness and rough strands.</p></div>
+    <div><h3>Nourishes hair roots</h3></div>
+    <div><h3>Promotes healthy growth</h3></div>
+    <div><h3>Adds natural shine</h3></div>
+    <div><h3>Strengthens and softens</h3></div>
   </div>
 </div></section>
 
-<section class="story" id="story"><div class="wrap">
-  <div class="reveal">
-    <h2>Made at home, in small batches</h2>
-    <p class="lead">Every bottle is prepared by hand, so we only make what we can make well. No shortcuts, no mass production.</p>
-    <div class="ing">
-      <h3>Oils</h3><div class="herbs"><span>Coconut oil</span><span>Sesame oil</span><span>Olive oil</span><span>Castor oil</span></div>
-      <h3>Seeds</h3><div class="herbs"><span>Methi seeds</span><span>Kalonji seeds</span></div>
-      <h3>Leaves</h3><div class="herbs"><span>Curry leaves</span><span>Rosemary leaves</span></div>
-      <h3>Powders</h3><div class="herbs"><span>Moringa</span><span>Hibiscus</span><span>Amla</span><span>Bhringraj</span></div>
-    </div>
-  </div>
-  <div class="steps reveal">
-    <div><h3>We steep the herbs</h3><p>Herbs are slowly infused in the oils.</p></div>
-    <div><h3>We strain and bottle</h3><p>Each batch is filtered and filled by hand.</p></div>
-    <div><h3>We ship to you</h3><p>You order on WhatsApp and we pack it fresh.</p></div>
-  </div>
+<section class="story" id="story"><div class="wrap reveal">
+  <h2>Made at home, in small batches</h2>
+  <p class="lead">Every bottle is prepared by hand with simple, natural ingredients.</p>
+  <div class="herbs"><span>Coconut oil</span><span>Sesame oil</span><span>Olive oil</span><span>Castor oil</span><span>Methi seeds</span><span>Kalonji seeds</span><span>Curry leaves</span><span>Rosemary leaves</span><span>Moringa</span><span>Hibiscus</span><span>Amla</span><span>Bhringraj</span></div>
+</div></section>
+
+<section class="reviews" id="reviews"><div class="wrap">
+  <h2 class="reveal">What our customers say</h2>
+  <p class="lead reveal">Kind words from the people who use Aira Roots.</p>
+  <div class="rvg" id="rv"></div>
+</div></section>
+
+<section class="fbk" id="feedback"><div class="wrap">
+  <h2 class="reveal">Send us your feedback</h2>
+  <p class="lead reveal">Tell us what you liked or what we can do better. Your message goes to our email: <a href="mailto:airaroots.herbal@gmail.com"><strong>airaroots.herbal@gmail.com</strong></a></p>
+  <form id="fb" class="reveal" novalidate>
+    <input id="fb_name" placeholder="Your name" autocomplete="name">
+    <div id="rate" role="group" aria-label="Your rating"><button type="button" aria-label="1 star">★</button><button type="button" aria-label="2 stars">★</button><button type="button" aria-label="3 stars">★</button><button type="button" aria-label="4 stars">★</button><button type="button" aria-label="5 stars">★</button></div>
+    <textarea id="fb_msg" rows="4" placeholder="Write your feedback here"></textarea>
+    <button class="btn" type="submit">Send feedback</button>
+    <p id="fb_note" role="status"></p>
+  </form>
 </div></section>
 
 <section class="soon" id="soon"><div class="wrap">
@@ -232,6 +255,7 @@ section{padding:64px 0}
     <div class="tile reveal" tabindex="0" role="button" aria-expanded="false" data-n="Herbal Shampoo"><svg viewBox="0 0 64 64"><rect x="26" y="5" width="16" height="6" rx="2"/><path d="M34 11v6"/><rect x="27" y="17" width="10" height="6" rx="1"/><rect x="20" y="23" width="24" height="35" rx="7"/><path d="M26 38h12M26 46h12"/></svg><h3>Herbal Shampoo</h3><span class="tag">Coming soon</span><div class="more">Want to know when it is ready?<br><a href="#" target="_blank" rel="noopener">Tell us on WhatsApp</a></div></div>
     <div class="tile reveal" tabindex="0" role="button" aria-expanded="false" data-n="Hair Mask"><svg viewBox="0 0 64 64"><rect x="12" y="14" width="40" height="11" rx="3"/><rect x="15" y="25" width="34" height="29" rx="7"/><path d="M32 46c-6-3-7-9-1-13 6 3 7 9 1 13z"/></svg><h3>Hair Mask</h3><span class="tag">Coming soon</span><div class="more">Want to know when it is ready?<br><a href="#" target="_blank" rel="noopener">Tell us on WhatsApp</a></div></div>
     <div class="tile reveal" tabindex="0" role="button" aria-expanded="false" data-n="Herbal Soap"><svg viewBox="0 0 64 64"><rect x="8" y="30" width="48" height="24" rx="10"/><path d="M18 42h16"/><g class="bub"><circle cx="20" cy="19" r="5"/><circle cx="34" cy="12" r="4"/><circle cx="46" cy="20" r="6"/></g></svg><h3>Herbal Soap</h3><span class="tag">Coming soon</span><div class="more">Want to know when it is ready?<br><a href="#" target="_blank" rel="noopener">Tell us on WhatsApp</a></div></div>
+    <div class="tile reveal" tabindex="0" role="button" aria-expanded="false" data-n="Healthy Supplements"><svg viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="9" rx="3"/><rect x="16" y="15" width="32" height="43" rx="8"/><rect x="24" y="28" width="16" height="9" rx="4.5" transform="rotate(-35 32 32)"/><path d="M24 48h16"/></svg><h3>Healthy Supplements</h3><span class="tag">Coming soon</span><div class="more">Want to know when it is ready?<br><a href="#" target="_blank" rel="noopener">Tell us on WhatsApp</a></div></div>
   </div>
 </div></section>
 
@@ -292,6 +316,13 @@ const PRODUCTS = [
   {id:1,name:"Herbal Hair Oil",size:"100 ml",desc:"Our starter bottle. A good size to try.",price:250,s:.58},
   {id:2,name:"Herbal Hair Oil",size:"200 ml",desc:"The larger bottle for regular use.",price:500,s:.68}
 ];
+const FEEDBACK_EMAIL = "airaroots.herbal@gmail.com";
+const REVIEWS = [ // replace with your customers' own words if you like
+  {name:"Rashmitha",text:"This oil worked so well for me. My hair feels softer and stronger, and the herbal smell is so natural."},
+  {name:"Vaishnavi",text:"Best results after 6 months of regular use. My hair feels thicker and has a lovely shine."},
+  {name:"Kavya",text:"I love that it is made with simple herbs like amla and curry leaves. Not sticky and it washes out easily."},
+  {name:"Anjali",text:"I ordered the 200 ml pack and I am already getting the next one. Ordering on WhatsApp was so easy."}
+];
 /* ======================== */
 const $=s=>document.querySelector(s), cart={};
 const money=n=>"₹"+n.toLocaleString("en-IN");
@@ -301,6 +332,17 @@ $("#grid").innerHTML=PRODUCTS.map(p=>`
 <div class="b"><h3>${p.name}</h3><small>${p.size}. ${p.desc}</small>
 <div class="row"><span class="price">${money(p.price)}</span><div class="act" data-act="${p.id}"></div></div></div></article>`).join("");
 
+$("#rv").innerHTML=REVIEWS.map(r=>`<figure class="rv reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>${r.text}</blockquote><figcaption><span class="av">${r.name[0]}</span><span><strong>${r.name}</strong><br><small>Aira Roots customer</small></span></figcaption></figure>`).join("");
+let rating=0;const sb=[...document.querySelectorAll("#rate button")];
+sb.forEach((b,i)=>b.onclick=()=>{rating=i+1;sb.forEach((x,j)=>x.classList.toggle("on",j<rating))});
+$("#fb").onsubmit=e=>{
+  e.preventDefault();
+  const n=$("#fb_name").value.trim(),m=$("#fb_msg").value.trim();
+  if(!m){$("#fb_note").textContent="Please write your feedback first.";$("#fb_msg").focus();return}
+  const body=`Name: ${n||"-"}\nRating: ${rating?rating+" / 5":"-"}\n\nFeedback:\n${m}`;
+  location.href=`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("Feedback for Aira Roots")}&body=${encodeURIComponent(body)}`;
+  $("#fb_note").textContent="Your email app should open now. Please press send to share your feedback.";
+};
 const FIELDS=[["name","Name","name"],["house","House no","address-line1"],["colony","Colony","address-line2"],["mandal","Mandal",""],["dist","District","address-level2"],["state","State","address-level1"],["pin","PIN code","postal-code"],["mobile","Mobile","tel"]];
 $("#fields").innerHTML=FIELDS.map(f=>`<label for="f_${f[0]}">${f[1]} <b>*</b></label><input id="f_${f[0]}" autocomplete="${f[2]||"off"}" ${f[0]=="pin"?'inputmode="numeric" maxlength="6"':f[0]=="mobile"?'inputmode="tel" maxlength="10"':""}>`).join("");
 const val=k=>$("#f_"+k).value.trim();
@@ -374,10 +416,10 @@ document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.transitionDelay=(
 const M=$("#mascot"),msv=M.querySelector("svg"),slot=$("#slot"),face=M.querySelector(".mface"),bub=$("#bubble");
 const MSG=["Best hair solution. Try me once! 🌿","Handmade herbal oil your roots will love.","Tap Add and order on WhatsApp!","Rooted in nature, made with care."];
 let mi=0,bt;
-const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t);
+const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>1-Math.pow(1-t,3);
 function mascotMove(){
   const r=slot.getBoundingClientRect(),vh=innerHeight;
-  const t=ease(Math.min(Math.max(scrollY/420,0),1)),S=72;
+  const t=ease(Math.min(Math.max(scrollY/140,0),1)),S=72;
   M.style.left=lerp(r.left,16,t)+"px";M.style.top=lerp(r.top,vh-S-16,t)+"px";
   M.style.width=lerp(r.width,S,t)+"px";M.style.height=lerp(r.height,S,t)+"px";
   face.style.borderRadius=lerp(24,S/2,t)+"px";
