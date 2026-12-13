@@ -445,14 +445,14 @@ function draw(){
   dotEls.forEach((b,k)=>b.classList.toggle("on",k===cur));
 }
 function sizeWheel(){
-  W=wheel.clientWidth;
+  W=wheel.clientWidth||300;
   cards.forEach(c=>c.style.height="");
   const h=Math.max(...cards.map(c=>c.offsetHeight));
   cards.forEach(c=>c.style.height=h+"px");
   wheel.style.height=(h+16)+"px";
   draw();
 }
-function go(t){
+function spin(t){
   cancelAnimationFrame(raf);
   (function step(){pos+=(t-pos)*.16;if(Math.abs(t-pos)<.003){pos=t;draw();return}draw();raf=requestAnimationFrame(step)})();
 }
@@ -461,16 +461,17 @@ wheel.addEventListener("pointerdown",e=>{stopAuto();cancelAnimationFrame(raf);dr
 wheel.addEventListener("pointermove",e=>{if(!drag)return;pos=drag.p-(e.clientX-drag.x)/(W*.6);draw()});
 const endDrag=e=>{
   if(!drag)return;
-  const dx=e.clientX-drag.x,v=dx/(Date.now()-drag.t+1),sp=drag.p;drag=null;
-  go(Math.max(sp-1,Math.min(sp+1,Math.round(pos-v*.6))));
+  const dx=e.clientX-drag.x,v=dx/(Date.now()-drag.t+1),base=Math.round(drag.p);drag=null;
+  if(Math.abs(dx)>14||(Math.abs(dx)>8&&Math.abs(v)>.25))spin(base+(dx<0?1:-1));
+  else spin(base);
 };
 wheel.addEventListener("pointerup",endDrag);wheel.addEventListener("pointercancel",endDrag);
-wheel.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){stopAuto();go(Math.round(pos)+1)}if(e.key==="ArrowLeft"){stopAuto();go(Math.round(pos)-1)}});
-$("#rnext").onclick=()=>{stopAuto();go(Math.round(pos)+1)};
-$("#rprev").onclick=()=>{stopAuto();go(Math.round(pos)-1)};
-dotEls.forEach((b,k)=>b.onclick=()=>{stopAuto();const c=Math.round(pos),m=((c%N)+N)%N;let d=k-m;if(d>N/2)d-=N;if(d<-N/2)d+=N;go(c+d)});
+wheel.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){stopAuto();spin(Math.round(pos)+1)}if(e.key==="ArrowLeft"){stopAuto();spin(Math.round(pos)-1)}});
+$("#rnext").onclick=()=>{stopAuto();spin(Math.round(pos)+1)};
+$("#rprev").onclick=()=>{stopAuto();spin(Math.round(pos)-1)};
+dotEls.forEach((b,k)=>b.onclick=()=>{stopAuto();const c=Math.round(pos),m=((c%N)+N)%N;let d=k-m;if(d>N/2)d-=N;if(d<-N/2)d+=N;spin(c+d)});
 new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(wheel);
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches)auto=setInterval(()=>{if(vis&&!drag)go(Math.round(pos)+1)},5000);
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)auto=setInterval(()=>{if(vis&&!drag)spin(Math.round(pos)+1)},5000);
 sizeWheel();addEventListener("resize",sizeWheel);addEventListener("load",sizeWheel);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sizeWheel);
 let rating=0;const sb=[...document.querySelectorAll("#rate button")];
