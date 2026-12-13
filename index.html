@@ -11,7 +11,8 @@
 <style>
 :root{--leaf:#1f3d2b;--moss:#4f6b47;--mist:#e9efe3;--paper:#f7f9f4;--oil:#c98a1b;--ink:#16251c;--r:18px}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
 h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.1}
 a{color:inherit}
@@ -25,7 +26,13 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .logo{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:600;text-decoration:none;color:var(--leaf)}
 nav ul{display:flex;gap:22px;list-style:none;font-size:.95rem}
 nav ul a{text-decoration:none;padding:6px 0}
-nav ul a:hover{color:var(--oil)}
+nav ul a{position:relative;display:inline-block;transition:transform .15s,color .2s}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--oil);transform:scaleX(0);transition:transform .25s}
+nav ul a:hover,nav ul a.on{color:var(--oil)}
+nav ul a:hover::after,nav ul a.on::after{transform:scaleX(1)}
+nav ul a:active,.logo:active{transform:scale(.92)}
+.soc a:active{transform:scale(.85)}
+section[id],header[id]{scroll-margin-top:60px}
 .hero{background:var(--leaf);color:var(--paper);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:72vh;padding-top:40px;padding-bottom:60px}
 .hero h1{font-size:clamp(2.6rem,7vw,5rem);margin-bottom:18px}
@@ -87,7 +94,7 @@ footer{text-align:center;padding:24px;font-size:.85rem;color:#5a6a5f}
 #cartBtn{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--oil);color:#1b1305;border:0;border-radius:999px;padding:14px 22px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.25)}
 #cartBtn.bump{animation:bump .35s}
 @keyframes bump{50%{transform:scale(1.12)}}
-#drawer{position:fixed;top:0;right:0;height:100%;width:min(390px,100%);background:#fff;z-index:70;transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:22px;box-shadow:-10px 0 40px rgba(0,0,0,.18)}
+#drawer{position:fixed;top:0;right:0;height:100%;height:100dvh;width:min(390px,100%);background:#fff;z-index:70;transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:22px;box-shadow:-10px 0 40px rgba(0,0,0,.18)}
 #drawer.open{transform:none}
 #veil{position:fixed;inset:0;background:rgba(10,20,14,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:65}
 #veil.open{opacity:1;pointer-events:auto}
@@ -142,23 +149,33 @@ footer{text-align:center;padding:24px;font-size:.85rem;color:#5a6a5f}
 #mascot:not(.mini) #bubble::after{display:none}
 #mascot.mini .mface{animation:ring 2.6s infinite}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(201,138,27,.55)}70%{box-shadow:0 0 0 14px rgba(201,138,27,0)}100%{box-shadow:0 0 0 0 rgba(201,138,27,0)}}
-.rvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.rv{background:#fff;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 0 rgba(31,61,43,.08),0 10px 30px -18px rgba(31,61,43,.35)}
-.rv.in:hover{transform:translateY(-4px)}
+.rf{background:var(--mist);padding:46px 0}
+.rfg{display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:start}
+.rf h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:14px}
+.mini{font-size:.9rem;color:#3b4a40;margin-bottom:12px}
+.hint{font-size:.8rem;color:#5a6a5f;margin-top:2px}
+.rvg{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin;scrollbar-color:var(--moss) transparent;overscroll-behavior-x:contain}
+.rv{flex:0 0 62%;scroll-snap-align:start;font-size:.92rem;background:#fff;border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .3s;box-shadow:0 1px 0 rgba(31,61,43,.08),0 10px 30px -18px rgba(31,61,43,.35)}
+.rv:hover{transform:translateY(-3px)}
 .stars{color:var(--oil);letter-spacing:2px}
 .rv blockquote{flex:1;color:#2d3d33}
 .rv figcaption{display:flex;align-items:center;gap:12px}
 .av{width:40px;height:40px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:600;flex:none}
 .rv small{color:#5a6a5f}
 .fbk{background:var(--mist)}
-#fb{max-width:520px;display:grid;gap:12px}
-#fb input,#fb textarea{width:100%;border:1px solid #cdd8c8;border-radius:10px;padding:12px;font:inherit;background:#fff}
+#feedback{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 1px 0 rgba(31,61,43,.08),0 10px 30px -18px rgba(31,61,43,.35)}
+#feedback h2{margin-bottom:6px}
+#fb{display:grid;grid-template-columns:1fr;gap:10px}
+.rl{font-size:.88rem;color:#3b4a40;margin-bottom:-4px}
+#fb textarea,#fb .btn,#fb_note{grid-column:1/-1}
+#fb input,#fb textarea{width:100%;border:1px solid #cdd8c8;border-radius:10px;padding:9px 12px;font:inherit;background:var(--paper)}
 #rate{display:flex;gap:4px}
 #rate button{background:none;border:0;font-size:1.9rem;color:#c3cdbe;cursor:pointer;transition:transform .2s,color .2s;line-height:1;padding:0 2px}
 #rate button:hover{transform:scale(1.25) rotate(-8deg)}
 #rate button.on{color:var(--oil)}
 #fb_note{font-size:.9rem;color:var(--moss);min-height:1.3em}
-#fb .btn{justify-self:start}
+#fb .btn{width:100%;padding:12px 24px}
+#fb_note{margin-top:-2px}
 @media(max-width:760px){
 nav ul{gap:14px;font-size:.88rem}
 .navr{gap:10px}nav ul li:nth-child(2){display:none}.logo{font-size:1.25rem}
@@ -166,6 +183,54 @@ nav ul{gap:14px;font-size:.88rem}
 .hero .wrap{min-height:auto;padding-top:50px}
 .shot{max-width:240px;order:-1}
 section{padding:64px 0}
+}
+@media(max-width:760px){.rfg{grid-template-columns:1fr;gap:28px}.rf{padding:38px 0}}
+@media(max-width:560px){
+nav .wrap{height:56px}
+.logo{font-size:1.2rem}
+nav ul{gap:10px;font-size:.85rem}
+.navr{gap:6px}
+.soc{gap:2px}
+.soc a{width:36px;height:36px}
+.soc a svg{width:19px;height:19px}
+section{padding:42px 0}
+section h2{font-size:1.6rem}
+.lead{font-size:.95rem;margin-bottom:20px}
+.wrap{padding:0 16px}
+.hero .wrap{gap:14px;padding-top:22px;padding-bottom:34px}
+.hero .wrap>div:first-child{text-align:center}
+.hero h1{font-size:2.2rem;margin-bottom:10px}
+.hero p{font-size:1rem;margin:0 auto 18px}
+.btn{padding:13px 24px}
+.btn.ghost{margin-left:4px}
+.grid{gap:14px}
+.card{flex-direction:row}
+.thumb{flex:0 0 38%;aspect-ratio:auto;min-height:160px}
+.card .b{padding:12px 14px;gap:4px;min-width:0}
+.card h3{font-size:1.1rem}
+.card small{font-size:.82rem;line-height:1.4}
+.row{flex-wrap:wrap;gap:8px;margin-top:6px}
+.qty button{width:36px;height:36px;font-size:1.1rem}
+.add{padding:10px 24px}
+#benefits .steps{grid-template-columns:1fr 1fr;gap:16px 14px}
+#benefits .steps h3{font-size:1rem}
+#benefits .steps{margin-top:16px!important}
+.story{padding:34px 0}
+.rf{padding:34px 0}
+.rv{flex-basis:68%}
+.g3{grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:16px 8px}
+.tile svg{width:52px;height:52px}
+.tile h3{font-size:1rem}
+.tile .tag{font-size:.72rem}
+.g2{gap:12px}
+.sc{padding:14px;gap:12px}
+.sc .ic{width:50px;height:50px}
+.sc .ic svg{width:24px;height:24px}
+footer{padding-bottom:100px}
+#cartBtn{bottom:max(14px,env(safe-area-inset-bottom));right:14px;padding:13px 20px}
+#drawer{padding:16px 16px max(16px,env(safe-area-inset-bottom))}
+#drawer input,#drawer textarea,#fb input,#fb textarea{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 </style>
@@ -230,22 +295,24 @@ section{padding:64px 0}
   <div class="herbs"><span>Coconut oil</span><span>Sesame oil</span><span>Olive oil</span><span>Castor oil</span><span>Methi seeds</span><span>Kalonji seeds</span><span>Curry leaves</span><span>Rosemary leaves</span><span>Moringa</span><span>Hibiscus</span><span>Amla</span><span>Bhringraj</span></div>
 </div></section>
 
-<section class="reviews" id="reviews"><div class="wrap">
-  <h2 class="reveal">What our customers say</h2>
-  <p class="lead reveal">Kind words from the people who use Aira Roots.</p>
-  <div class="rvg" id="rv"></div>
-</div></section>
-
-<section class="fbk" id="feedback"><div class="wrap">
-  <h2 class="reveal">Send us your feedback</h2>
-  <p class="lead reveal">Tell us what you liked or what we can do better. Your message goes to our email: <a href="mailto:airaroots.herbal@gmail.com"><strong>airaroots.herbal@gmail.com</strong></a></p>
-  <form id="fb" class="reveal" novalidate>
-    <input id="fb_name" placeholder="Your name" autocomplete="name">
-    <div id="rate" role="group" aria-label="Your rating"><button type="button" aria-label="1 star">★</button><button type="button" aria-label="2 stars">★</button><button type="button" aria-label="3 stars">★</button><button type="button" aria-label="4 stars">★</button><button type="button" aria-label="5 stars">★</button></div>
-    <textarea id="fb_msg" rows="4" placeholder="Write your feedback here"></textarea>
-    <button class="btn" type="submit">Send feedback</button>
-    <p id="fb_note" role="status"></p>
-  </form>
+<section class="rf" id="reviews"><div class="wrap rfg">
+  <div class="reveal">
+    <h2>What our customers say</h2>
+    <div class="rvg" id="rv" tabindex="0" aria-label="Customer reviews, scroll sideways"></div>
+    <p class="hint">Swipe or scroll sideways for more →</p>
+  </div>
+  <div class="reveal" id="feedback">
+    <h2>Send us your feedback</h2>
+    <p class="mini">We read every message. It goes to <a href="mailto:airaroots.herbal@gmail.com">airaroots.herbal@gmail.com</a></p>
+    <form id="fb" novalidate>
+      <input id="fb_name" placeholder="Your name" autocomplete="name">
+      <div class="rl">How was your experience?</div>
+      <div id="rate" role="group" aria-label="Your rating"><button type="button" aria-label="1 star">★</button><button type="button" aria-label="2 stars">★</button><button type="button" aria-label="3 stars">★</button><button type="button" aria-label="4 stars">★</button><button type="button" aria-label="5 stars">★</button></div>
+      <textarea id="fb_msg" rows="3" placeholder="Write your feedback here"></textarea>
+      <button class="btn" type="submit">Send feedback</button>
+      <p id="fb_note" role="status"></p>
+    </form>
+  </div>
 </div></section>
 
 <section class="soon" id="soon"><div class="wrap">
@@ -328,11 +395,11 @@ const $=s=>document.querySelector(s), cart={};
 const money=n=>"₹"+n.toLocaleString("en-IN");
 
 $("#grid").innerHTML=PRODUCTS.map(p=>`
-<article class="card reveal"><div class="thumb"><svg viewBox="0 0 300 240" role="img" aria-label="${p.name} ${p.size} bottle"><rect width="300" height="240" fill="#ece3c6"/><rect y="214" width="300" height="26" fill="#dcc99b"/><use href="#amla" transform="translate(48 204) scale(.8)"/><g transform="translate(${150-200*p.s} ${228-368*p.s}) scale(${p.s})"><use href="#btl"/></g><use href="#hib" transform="translate(246 196) scale(.65)"/></svg></div>
+<article class="card reveal"><div class="thumb"><svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.name} ${p.size} bottle"><rect width="300" height="240" fill="#ece3c6"/><rect y="214" width="300" height="26" fill="#dcc99b"/><use href="#amla" transform="translate(48 204) scale(.8)"/><g transform="translate(${150-200*p.s} ${228-368*p.s}) scale(${p.s})"><use href="#btl"/></g><use href="#hib" transform="translate(246 196) scale(.65)"/></svg></div>
 <div class="b"><h3>${p.name}</h3><small>${p.size}. ${p.desc}</small>
 <div class="row"><span class="price">${money(p.price)}</span><div class="act" data-act="${p.id}"></div></div></div></article>`).join("");
 
-$("#rv").innerHTML=REVIEWS.map(r=>`<figure class="rv reveal"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>${r.text}</blockquote><figcaption><span class="av">${r.name[0]}</span><span><strong>${r.name}</strong><br><small>Aira Roots customer</small></span></figcaption></figure>`).join("");
+$("#rv").innerHTML=REVIEWS.map(r=>`<figure class="rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>${r.text}</blockquote><figcaption><span class="av">${r.name[0]}</span><span><strong>${r.name}</strong><br><small>Aira Roots customer</small></span></figcaption></figure>`).join("");
 let rating=0;const sb=[...document.querySelectorAll("#rate button")];
 sb.forEach((b,i)=>b.onclick=()=>{rating=i+1;sb.forEach((x,j)=>x.classList.toggle("on",j<rating))});
 $("#fb").onsubmit=e=>{
@@ -419,7 +486,7 @@ let mi=0,bt;
 const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>1-Math.pow(1-t,3);
 function mascotMove(){
   const r=slot.getBoundingClientRect(),vh=innerHeight;
-  const t=ease(Math.min(Math.max(scrollY/140,0),1)),S=72;
+  const t=ease(Math.min(Math.max(scrollY/140,0),1)),S=innerWidth<560?60:72;
   M.style.left=lerp(r.left,16,t)+"px";M.style.top=lerp(r.top,vh-S-16,t)+"px";
   M.style.width=lerp(r.width,S,t)+"px";M.style.height=lerp(r.height,S,t)+"px";
   face.style.borderRadius=lerp(24,S/2,t)+"px";
@@ -433,6 +500,7 @@ addEventListener("resize",mascotMove);addEventListener("load",mascotMove);
 
 /* scroll-linked effects, both directions */
 const bar=$("#root i"),heroTxt=$(".hero .wrap>div"),nav=$("nav"),thumbs=[...document.querySelectorAll(".thumb svg")];
+const navLinks=[...document.querySelectorAll("nav ul a")].map(a=>[a,document.querySelector(a.getAttribute("href"))]);
 let lastY=0,tick=false;
 function onScroll(){
   const h=document.documentElement,y=h.scrollTop,vh=innerHeight;
@@ -445,7 +513,8 @@ function onScroll(){
     if(r.bottom>0&&r.top<vh){const d=((r.top+r.height/2)-vh/2)/vh;t.style.setProperty("--y",(d*-18)+"px")}
   });
   nav.classList.toggle("shadow",y>20);
-  nav.classList.toggle("hide",y>lastY&&y>240&&!$("#drawer").classList.contains("open"));
+  let cur=null;navLinks.forEach(([a,t])=>{if(t&&t.getBoundingClientRect().top<=120)cur=a});
+  navLinks.forEach(([a])=>a.classList.toggle("on",a===cur));
   mascotMove();lastY=y;tick=false;
 }
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
