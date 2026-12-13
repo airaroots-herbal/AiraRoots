@@ -139,17 +139,19 @@ footer{text-align:center;padding:24px;font-size:.85rem;color:#5a6a5f}
 .sc:hover .lens{transform:scale(1.2);transform-origin:12px 12px}
 .sc small{color:#5a6a5f}
 @keyframes wig{25%{transform:rotate(-14deg) scale(1.1)}75%{transform:rotate(14deg) scale(1.1)}}
-#mascot{position:fixed;left:0;top:0;z-index:30;cursor:pointer}
+#mascot{position:fixed;left:0;top:0;z-index:45;cursor:pointer}
 #mascot .mface{width:100%;height:100%;overflow:hidden;background:#ece3c6;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);transition:transform .25s}
 #mascot:hover .mface{transform:scale(1.06)}
 #mascot svg{width:100%;height:100%;display:block}
 #bubble{position:absolute;left:0;bottom:calc(100% + 12px);width:210px;background:#fff;color:var(--leaf);padding:10px 14px;border-radius:14px;font-weight:500;font-size:.92rem;line-height:1.35;box-shadow:0 10px 26px rgba(0,0,0,.22);opacity:0;transform:translateY(8px) scale(.95);transform-origin:bottom left;pointer-events:none;transition:opacity .3s,transform .3s}
 #bubble::after{content:"";position:absolute;left:24px;top:100%;border:8px solid transparent;border-top-color:#fff}
 #mascot.talk #bubble{opacity:1;transform:none}
+#mascot.mini #bubble{bottom:auto;top:calc(100% + 10px);left:0;right:auto;transform-origin:top left}
+#mascot.mini #bubble::after{top:auto;bottom:100%;left:12px;right:auto;border-top-color:transparent;border-bottom-color:#fff}
 #mascot:not(.mini) #bubble{bottom:auto;top:12px;left:6%;right:6%;width:auto;text-align:center}
 #mascot:not(.mini) #bubble::after{display:none}
-#mascot.mini .mface{animation:ring 2.6s infinite}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(201,138,27,.55)}70%{box-shadow:0 0 0 14px rgba(201,138,27,0)}100%{box-shadow:0 0 0 0 rgba(201,138,27,0)}}
+#mascot.mini .mface{animation:ring 2.6s infinite;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(201,138,27,.55)}70%{box-shadow:0 0 0 8px rgba(201,138,27,0)}100%{box-shadow:0 0 0 0 rgba(201,138,27,0)}}
 .rf{background:var(--mist);padding:46px 0}
 .rfg{display:grid;grid-template-columns:.85fr 1.15fr;gap:38px;align-items:start}
 .rf h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:14px}
@@ -557,14 +559,14 @@ document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.transitionDelay=(
 const M=$("#mascot"),msv=M.querySelector("svg"),slot=$("#slot"),face=M.querySelector(".mface"),bub=$("#bubble");
 const MSG=["Best hair solution. Try me once! 🌿","Handmade herbal oil your roots will love.","Tap Add and order on WhatsApp!","Rooted in nature, made with care."];
 let mi=0,bt;
-const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>1-Math.pow(1-t,3);
+const lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*(3-2*t);
 let mDone=false;
 function mascotMove(force){
-  const t=ease(Math.min(Math.max(scrollY/140,0),1));
+  const t=ease(Math.min(Math.max(scrollY/360,0),1));
   if(t===1&&mDone&&!force)return;
   mDone=t===1;
-  const r=slot.getBoundingClientRect(),vh=innerHeight,S=innerWidth<560?60:72;
-  M.style.left=lerp(r.left,16,t)+"px";M.style.top=lerp(r.top,vh-S-16,t)+"px";
+  const r=slot.getBoundingClientRect(),S=innerWidth<560?34:40,navEl=document.querySelector("nav"),navH=navEl.offsetHeight,lg=document.querySelector(".logo").getBoundingClientRect();
+  M.style.left=lerp(r.left,lg.right+8,t)+"px";M.style.top=lerp(r.top,navEl.getBoundingClientRect().top+(navH-S)/2,t)+"px";
   M.style.width=lerp(r.width,S,t)+"px";M.style.height=lerp(r.height,S,t)+"px";
   face.style.borderRadius=lerp(24,S/2,t)+"px";
   msv.setAttribute("viewBox",`${lerp(0,95,t)} ${lerp(0,40,t)} ${lerp(400,210,t)} ${lerp(440,330,t)}`);
@@ -574,6 +576,7 @@ const say=()=>{bub.textContent=MSG[mi++%MSG.length];M.classList.add("talk");clea
 M.addEventListener("click",say);
 M.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();say()}});
 addEventListener("resize",mascotMove);addEventListener("load",mascotMove);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>mascotMove(true));
 
 /* scroll-linked effects, both directions */
 const bar=$("#root i"),heroTxt=$(".hero .wrap>div"),nav=$("nav"),thumbs=[...document.querySelectorAll(".thumb svg")];
