@@ -56,6 +56,7 @@ section h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:12px;color:var(--leaf)
 .card .b{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-size:1.25rem}
 .card small{color:#5a6a5f;flex:1}
+.sz{align-self:flex-start;background:var(--leaf);color:#fff;font-weight:700;font-size:1.25rem;line-height:1.2;padding:4px 16px;border-radius:999px;margin:2px 0 4px;letter-spacing:.3px}
 .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;min-height:40px}
 .price{font-weight:700;font-size:1.1rem;color:var(--leaf)}
 .add{background:var(--leaf);color:#fff;border:0;border-radius:999px;padding:9px 22px;font:inherit;font-weight:500;cursor:pointer;transition:background .2s}
@@ -395,7 +396,7 @@ const money=n=>"₹"+n.toLocaleString("en-IN");
 
 $("#grid").innerHTML=PRODUCTS.map(p=>`
 <article class="card reveal"><div class="thumb"><svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.name} ${p.size} bottle"><rect width="300" height="240" fill="#ece3c6"/><rect y="214" width="300" height="26" fill="#dcc99b"/><use href="#amla" transform="translate(48 204) scale(.8)"/><g transform="translate(${150-200*p.s} ${228-368*p.s}) scale(${p.s})"><use href="#btl"/></g><use href="#hib" transform="translate(246 196) scale(.65)"/></svg></div>
-<div class="b"><h3>${p.name}</h3><small>${p.size}. ${p.desc}</small>
+<div class="b"><h3>${p.name}</h3><div class="sz">${p.size}</div><small>${p.desc}</small>
 <div class="row"><span class="price">${money(p.price)}</span><div class="act" data-act="${p.id}"></div></div></div></article>`).join("");
 
 $("#rv").innerHTML=REVIEWS.map(r=>`<figure class="rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>${r.text}</blockquote><figcaption><span class="av">${r.name[0]}</span><span><strong>${r.name}</strong><br><small>Aira Roots customer</small></span></figcaption></figure>`).join("");
@@ -441,7 +442,7 @@ function render(){
   let total=0,count=0;
   $("#items").innerHTML=ids.length?ids.map(i=>{
     const p=PRODUCTS.find(x=>x.id==i);total+=p.price*cart[i];count+=cart[i];
-    return `<div class="item"><div><strong>${p.name}</strong><br><small>${p.size} · ${money(p.price)}</small></div>
+    return `<div class="item"><div><strong>${p.name} <span style="color:var(--oil)">${p.size}</span></strong><br><small>${money(p.price)} each</small></div>
     <div class="qty"><button data-m="${i}" aria-label="Remove one">−</button><b>${cart[i]}</b><button data-p="${i}" aria-label="Add one">+</button></div></div>`}).join(""):
     `<p class="empty">Your basket is empty. Add a product to start your order.</p>`;
   $("#count").textContent=count;document.querySelectorAll(".tot").forEach(e=>e.textContent=money(total));$("#next").disabled=!ids.length;
