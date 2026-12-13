@@ -154,8 +154,8 @@ footer{text-align:center;padding:24px;font-size:.85rem;color:#5a6a5f}
 .rf h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:14px}
 .mini{font-size:.9rem;color:#3b4a40;margin-bottom:12px}
 .hint{font-size:.8rem;color:#5a6a5f;margin-top:2px}
-.rvg{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin;scrollbar-color:var(--moss) transparent;overscroll-behavior-x:contain}
-.rv{flex:0 0 62%;scroll-snap-align:start;font-size:.92rem;background:#fff;border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .3s;box-shadow:0 1px 0 rgba(31,61,43,.08),0 10px 30px -18px rgba(31,61,43,.35)}
+.rvg{display:flex;flex-direction:column;gap:14px;overflow-y:auto;scroll-snap-type:y proximity;padding:2px 6px 2px 2px;scrollbar-width:thin;scrollbar-color:var(--moss) transparent;overscroll-behavior:contain;max-width:520px}
+.rv{flex:0 0 auto;scroll-snap-align:start;font-size:.92rem;background:#fff;border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .3s;box-shadow:0 1px 0 rgba(31,61,43,.08),0 10px 30px -18px rgba(31,61,43,.35)}
 .rv:hover{transform:translateY(-3px)}
 .stars{color:var(--oil);letter-spacing:2px}
 .rv blockquote{flex:1;color:#2d3d33}
@@ -217,7 +217,6 @@ section h2{font-size:1.6rem}
 #benefits .steps{margin-top:16px!important}
 .story{padding:34px 0}
 .rf{padding:34px 0}
-.rv{flex-basis:68%}
 .g3{grid-template-columns:1fr 1fr;gap:12px}
 .tile{padding:16px 8px}
 .tile svg{width:52px;height:52px}
@@ -298,8 +297,8 @@ footer{padding-bottom:100px}
 <section class="rf" id="reviews"><div class="wrap rfg">
   <div class="reveal">
     <h2>What our customers say</h2>
-    <div class="rvg" id="rv" tabindex="0" aria-label="Customer reviews, scroll sideways"></div>
-    <p class="hint">Swipe or scroll sideways for more →</p>
+    <div class="rvg" id="rv" tabindex="0" aria-label="Customer reviews, scroll down for more"></div>
+    <p class="hint">Scroll down for more ↓</p>
   </div>
   <div class="reveal" id="feedback">
     <h2>Send us your feedback</h2>
@@ -400,6 +399,15 @@ $("#grid").innerHTML=PRODUCTS.map(p=>`
 <div class="row"><span class="price">${money(p.price)}</span><div class="act" data-act="${p.id}"></div></div></div></article>`).join("");
 
 $("#rv").innerHTML=REVIEWS.map(r=>`<figure class="rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>${r.text}</blockquote><figcaption><span class="av">${r.name[0]}</span><span><strong>${r.name}</strong><br><small>Aira Roots customer</small></span></figcaption></figure>`).join("");
+function sizeReviews(){
+  const box=$("#rv"),cs=[...box.children];
+  cs.forEach(c=>c.style.minHeight="");
+  const h=Math.max(...cs.map(c=>c.offsetHeight));
+  cs.forEach(c=>c.style.minHeight=h+"px");
+  box.style.maxHeight=(h*1.5+7)+"px";
+}
+sizeReviews();addEventListener("resize",sizeReviews);addEventListener("load",sizeReviews);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sizeReviews);
 let rating=0;const sb=[...document.querySelectorAll("#rate button")];
 sb.forEach((b,i)=>b.onclick=()=>{rating=i+1;sb.forEach((x,j)=>x.classList.toggle("on",j<rating))});
 $("#fb").onsubmit=e=>{
